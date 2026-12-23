@@ -2,6 +2,26 @@
 
 A private planner for tasks, projects, goals, habits, finances, wellbeing, notes, journal and a vision board. There is no account and no database: everything a customer enters is saved in the browser on their own device.
 
+## Screenshots
+
+These use the example workspace that comes with the app.
+
+![Overview on a computer](screenshots/overview.jpg)
+
+| Goals | Habits |
+| --- | --- |
+| ![Goals with colour cards](screenshots/goals.jpg) | ![Habit tracker](screenshots/habits.jpg) |
+| **Finances** | **Notes in dark mode** |
+| ![Finances overview](screenshots/finances.jpg) | ![Notes in dark mode](screenshots/notes-dark.jpg) |
+
+On a phone:
+
+<p>
+  <img src="screenshots/phone-overview.jpg" alt="Overview on a phone" width="250">
+  <img src="screenshots/phone-planner.jpg" alt="Daily planner on a phone" width="250">
+  <img src="screenshots/phone-habits.jpg" alt="Habit tracker on a phone" width="250">
+</p>
+
 ## Files
 
 | File | What it does |
@@ -11,6 +31,7 @@ A private planner for tasks, projects, goals, habits, finances, wellbeing, notes
 | `manifest.webmanifest` | App name, colours and icons, used when someone installs the web app. |
 | `icons/` | Icons for the home screen, Dock and Start menu. |
 | `tools/` | Makes the free demo from this app (see Releasing an update). Customers never use these files. |
+| `screenshots/` | Pictures for this page. The app never loads them. |
 
 ## Two ways to use it
 
