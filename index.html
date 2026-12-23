@@ -2190,6 +2190,11 @@
       #view-wellbeing .module-stat,
       #view-wellbeing .module-card
     ) { background: #fff !important; box-shadow: none !important; } }
+    /* Phones: the closed menu no longer casts a shadow onto the left edge of the screen */
+    @media (max-width: 720px) {
+      .sidebar { transition: transform .25s ease, box-shadow .25s ease; }
+      .sidebar:not(.open) { box-shadow: none; }
+    }
   </style>
 </head>
 <body>
