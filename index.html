@@ -1918,9 +1918,278 @@
     .entity-actions > .button-primary, .entity-actions > .button-ghost,
     .section-actions > .button-primary, .section-actions > .button-ghost { white-space: nowrap; }
     .form-row.button-wrap-row > .button-primary, .form-row.button-wrap-row > .button-ghost { white-space: nowrap; flex-shrink: 0; }
+    /* Cards with long names on narrow screens: status pills and buttons move under the name instead of overflowing */
+    .project-head, .project-head > div:last-child, .goal-card .goal-top, .overdue-row { flex-wrap: wrap; }
+    .overdue-row > .button-ghost { white-space: nowrap; }
+    .journal-card .pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    @media (min-width: 721px) and (max-width: 1000px) { #projectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     /* Forms inside half-width cards get fewer columns, so fields and buttons aren't squeezed into quarters */
     @media (min-width: 901px) { .module-grid .module-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 601px) and (max-width: 900px) { .module-grid .module-form { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 601px) and (max-width: 720px) { .module-grid .module-form { grid-template-columns: minmax(0, 1fr); } }
+    /* Tablet widths with the sidebar showing: module cards and quick actions use the full width */
+    @media (min-width: 721px) and (max-width: 1000px) { .module-grid, .module-grid.three { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 721px) and (max-width: 900px) { .quick-actions { grid-template-columns: minmax(0, 1fr); } }
+    @media (min-width: 901px) and (max-width: 1000px) { .module-form { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 921px) { .calendar-shell { grid-template-columns: minmax(0, 1.4fr) minmax(230px, .6fr); } }
+    /* Card headings, list rows and setting menus give way instead of pushing past the card edge */
+    .card-title { flex-wrap: wrap; }
+    .module-breakdown-row { grid-template-columns: minmax(48px, 1fr) 3fr auto; }
+    .setting-row > select { min-width: 0; }
+
+    /* ===== Colour cards: light lime, light yellow, light lavender and light orange =====
+       Content cards in Goals, Projects, Habits, Notes, Journal, the Daily planner, Calendar (Day details), Finances and
+       Wellbeing take the four tones in turn. Overview and Analytics keep their own pastels. Settings, the task table and
+       the calendar month grid stay plain so busy content stays easy to read.
+       Only colours change, so sizes and spacing stay exactly the same. */
+    :root {
+      --tone-lime: #9fce45; --tone-yellow: #f1c84b; --tone-lavender: #a796e8; --tone-orange: #f4a261;
+      --tone-mix: 26%; --tone-fade: 50%; --tone-edge: 70%; --tone-border: 38%; --tone-chip: 42%; --tone-glow: 16%; --tone-glow-hover: 28%;
+    }
+    :root[data-theme="dark"] {
+      --tone-lime: #c2e47f; --tone-yellow: #f3d982; --tone-lavender: #c5b8f7; --tone-orange: #f6bd8f;
+      --tone-mix: 15%; --tone-fade: 45%; --tone-edge: 62%; --tone-border: 34%; --tone-chip: 26%;
+    }
+    :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ) {
+      --tone: var(--tone-lavender);
+      /* !important beats the plain-white card rule near the top of this file, as the Overview and Analytics pastels do */
+      background-color: color-mix(in srgb, var(--tone) var(--tone-mix), var(--card)) !important;
+      background-image: linear-gradient(160deg, transparent 25%, color-mix(in srgb, var(--card) var(--tone-fade), transparent) 100%) !important;
+      border-color: color-mix(in srgb, var(--tone) var(--tone-border), var(--line));
+      border-top-color: color-mix(in srgb, var(--tone) var(--tone-border), var(--line)) !important;
+      box-shadow: inset 0 3px 0 color-mix(in srgb, var(--tone) var(--tone-edge), var(--card)), 0 6px 18px color-mix(in srgb, var(--tone) var(--tone-glow), transparent);
+    }
+    :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ):nth-child(4n+1) { --tone: var(--tone-lime); }
+    :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ):nth-child(4n+2) { --tone: var(--tone-yellow); }
+    :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ):nth-child(4n+3) { --tone: var(--tone-lavender); }
+    :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ):nth-child(4n) { --tone: var(--tone-orange); }
+    :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card)
+    ):hover {
+      border-color: color-mix(in srgb, var(--tone) 48%, var(--line));
+      border-top-color: color-mix(in srgb, var(--tone) 48%, var(--line)) !important;
+      box-shadow: inset 0 3px 0 color-mix(in srgb, var(--tone) 82%, var(--card)), 0 12px 26px color-mix(in srgb, var(--tone) var(--tone-glow-hover), transparent);
+    }
+    :root[data-theme="dark"] :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ) {
+      box-shadow: inset 0 3px 0 color-mix(in srgb, var(--tone) var(--tone-edge), var(--card)), 0 6px 18px rgba(0, 0, 0, .16);
+    }
+    :root[data-theme="dark"] :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card)
+    ):hover {
+      box-shadow: inset 0 3px 0 color-mix(in srgb, var(--tone) 80%, var(--card)), 0 10px 24px rgba(0, 0, 0, .24);
+    }
+    /* Icon tiles, dates and goal progress tracks pick up their card's tone */
+    :is(#view-habits #habitGrid > .habit-card, #view-projects #projectGrid > .project-card) :is(.habit-icon, .project-mark) {
+      color: color-mix(in srgb, var(--tone) 26%, var(--ink));
+      background: color-mix(in srgb, var(--tone) var(--tone-chip), var(--card));
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 40%, transparent);
+    }
+    :is(#view-notes #noteGrid > .card, #view-journal #journalGrid > .card) time { color: color-mix(in srgb, var(--tone) 40%, var(--ink)); }
+    #view-goals #goalGrid > .goal-card .goal-progress .mini-progress { background: color-mix(in srgb, var(--tone) 34%, var(--line)); }
+    /* Links, overdue labels and dates stay readable (4.5:1) on every tone, accent and theme */
+    :root[data-theme="light"] :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ) .text-link { color: color-mix(in srgb, var(--primary) 80%, #000); }
+    :root[data-theme="dark"] :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ) .text-link { color: color-mix(in srgb, var(--primary) 74%, #fff); }
+    :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ) .text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :root[data-theme="light"] :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ) .module-alert { color: color-mix(in srgb, var(--danger-text) 84%, #000) !important; }
+    :root[data-theme="dark"] :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ) .module-alert { color: color-mix(in srgb, var(--danger-text) 76%, #fff) !important; }
+    @media print { :is(
+      #view-goals #goalSummary > .analytic-card,
+      #view-goals #goalGrid > .goal-card,
+      #view-projects #projectGrid > .project-card,
+      #view-habits #habitSummary > .analytic-card,
+      #view-habits #habitGrid > .habit-card,
+      #view-habits > .card,
+      #view-notes #noteGrid > .card,
+      #view-journal #journalGrid > .card,
+      #view-planner .view-grid > .card,
+      #view-calendar .calendar-shell > .card:not(.calendar-card),
+      #view-finances .module-stat,
+      #view-finances .module-card,
+      #view-wellbeing .module-stat,
+      #view-wellbeing .module-card
+    ) { background: #fff !important; box-shadow: none !important; } }
   </style>
 </head>
 <body>
@@ -3513,6 +3782,7 @@
         data.savedAt = new Date().toISOString();
         pendingDataSnapshot = JSON.stringify(data);
         scoringHabitsCache = null;
+        tasksByProgressDateCache = null;
         analyticsAllYearsCache.clear();
         dashboardYearSnapshotCache.clear();
         if(currentView==='analytics'&&document.getElementById('analyticsAllYears')?.open)renderAnalyticsAllYears();
@@ -3833,6 +4103,22 @@
       setTimeout(() => { scoringHabitsCache = null; }, 0);
       return scoringHabitsCache;
     }
+    /* Tasks grouped by the day they count towards in the daily score: the completion day for done tasks,
+       otherwise the due day. Built once per screen update; saving clears it. */
+    var tasksByProgressDateCache = null;
+    function getTasksByProgressDate() {
+      if (tasksByProgressDateCache && tasksByProgressDateCache.tasks === data.tasks && tasksByProgressDateCache.count === data.tasks.length) return tasksByProgressDateCache.map;
+      const map = new Map();
+      data.tasks.forEach(task => {
+        const day = task.done ? (normalizeISODate(task.completedAt, '') || task.due) : task.due;
+        if (!day) return;
+        const list = map.get(day);
+        if (list) list.push(task); else map.set(day, [task]);
+      });
+      tasksByProgressDateCache = { tasks:data.tasks, count:data.tasks.length, map };
+      setTimeout(() => { tasksByProgressDateCache = null; }, 0);
+      return map;
+    }
     function getTodayProgress(date = TODAY()) {
       const progressDate = normalizeISODate(date, TODAY());
       const dateValue = new Date(progressDate + 'T12:00:00');
@@ -3840,13 +4126,13 @@
       const weekEndDate = getStartOfWeek(dateValue);
       weekEndDate.setDate(weekEndDate.getDate() + 7);
       const weekEnd = toISODate(weekEndDate);
-      const tasks = data.tasks.filter(task => {
+      const tasks = progressDate === TODAY() ? data.tasks.filter(task => {
         if (task.done) {
           const completedAt = normalizeISODate(task.completedAt, '');
           return completedAt ? completedAt === progressDate : task.due === progressDate;
         }
-        return progressDate === TODAY() ? Boolean(task.due && task.due <= progressDate) : task.due === progressDate;
-      });
+        return Boolean(task.due && task.due <= progressDate);
+      }) : (getTasksByProgressDate().get(progressDate) || []);
       const habits = getScoringHabits();
       const dailyHabits = habits.filter(habit => getHabitFrequencyMode(habit) !== 'weekly-target' && isHabitScheduledForDate(habit, dateValue));
       const weeklyHabits = habits.filter(habit => getHabitFrequencyMode(habit) === 'weekly-target' && habit.startDate <= progressDate).map(habit => {
@@ -4725,14 +5011,15 @@
     function applySpellingPreference() {
       const isUK = data.settings.spelling === 'UK';
       const replacements = isUK
-        ? [['color','colour'],['energized','energised'],['personalize','personalise'],['favorite','favourite'],['organize','organise'],['center','centre']]
-        : [['colour','color'],['energised','energized'],['personalise','personalize'],['favourite','favorite'],['organise','organize'],['centre','center']];
+        ? [['color','colour'],['recolor','recolour'],['energized','energised'],['personalize','personalise'],['favorite','favourite'],['organize','organise'],['center','centre']]
+        : [['colour','color'],['recolour','recolor'],['energised','energized'],['personalise','personalize'],['favourite','favorite'],['organise','organize'],['centre','center']];
       const excluded = '.task-list,.timeline,.journal-card,.vision-board-grid,.habit-card,.calendar-grid,.agenda,#dashboardHabits,#dashboardTasks,#upcomingTimeline,#moodTrackerCard,.module-card,.module-stat,.module-table,.module-chart,.module-breakdown,.task-name,.vision-area-panel';
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      const skipped = 'script,style,textarea,' + excluded;
+      const anyWord = new RegExp('\\b(' + replacements.map(pair => pair[0]).join('|') + ')\\b', 'i');
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
-          if (!node.nodeValue || !node.nodeValue.trim() || node.parentElement.closest('script,style,textarea,input')) return NodeFilter.FILTER_REJECT;
-          if (node.parentElement.closest(excluded)) return NodeFilter.FILTER_REJECT;
-          return NodeFilter.FILTER_ACCEPT;
+          if (node.nodeType === Node.ELEMENT_NODE) return node.matches(skipped) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+          return node.nodeValue && anyWord.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
         }
       });
       const textNodes = [];
@@ -5276,6 +5563,7 @@
         plannedActivity:0
       }));
       if (done) {
+        const activeHabitsForMonths = data.habits.map(normalizeHabit).filter(habit => !habit.archived);
         months.forEach(month => {
           if (month.state === 'planned') return;
           const monthRange = getMonthRange(year, month.month);
@@ -5284,7 +5572,7 @@
             const completedDate = task.completedAt || task.due;
             return task.done && completedDate >= monthRange.start && completedDate < dateEnd;
           }).length;
-          const habitCheckIns = data.habits.map(normalizeHabit).filter(habit => !habit.archived)
+          const habitCheckIns = activeHabitsForMonths
             .reduce((sum, habit) => sum + habit.log.filter(date => date >= monthRange.start && date < dateEnd && date <= TODAY()).length, 0);
           const focusSessions = data.focusSessions.filter(session => session.date >= monthRange.start && session.date < dateEnd).length;
           month.activity = tasksDone + habitCheckIns + focusSessions;
@@ -9714,6 +10002,24 @@
         return '<button class="command-item" data-command="' + esc(item[2]) + '"><span>' + iconSvg(item[0]) + '</span><span>' + esc(item[1]) + '</span><small>' + esc(item[3]) + '</small></button>';
       }).join('') || emptyState('⌕', 'Nothing found', 'Try a different word.');
     }
+    /* Command palette keyboard use: Enter runs the top result; the arrow keys move between results. */
+    function commandItems() { return Array.prototype.slice.call(document.querySelectorAll('#commandList [data-command]')); }
+    document.getElementById('commandInput').addEventListener('keydown', function (event) {
+      if (event.isComposing) return;
+      var items = commandItems();
+      if (!items.length) return;
+      if (event.key === 'Enter') { event.preventDefault(); items[0].click(); }
+      else if (event.key === 'ArrowDown') { event.preventDefault(); items[0].focus(); }
+    });
+    document.getElementById('commandList').addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      var items = commandItems();
+      var index = items.indexOf(document.activeElement);
+      if (index < 0) return;
+      event.preventDefault();
+      if (event.key === 'ArrowUp' && index === 0) { document.getElementById('commandInput').focus(); return; }
+      items[Math.max(0, Math.min(items.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)))].focus();
+    });
 
     /* Actions added by this layer */
     var originalHandleAction = handleAction;
