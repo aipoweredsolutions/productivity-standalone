@@ -1,0 +1,14 @@
+
+    /* ===== Demo version ===== */
+    .demo-banner { padding: 9px 34px; border-bottom: 1px solid color-mix(in srgb, var(--primary) 28%, var(--line)); background: var(--primary-soft); color: var(--primary-on-soft, var(--ink)); font-size: .875rem; line-height: 1.45; text-align: center; }
+    .demo-banner p { margin: 0; }
+    .demo-banner a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .demo-link { color: var(--primary-on-soft, var(--primary)); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    a.button-primary, a.button-ghost { text-decoration: none; white-space: nowrap; }
+    .demo-banner a:focus-visible, .demo-link:focus-visible, a.button-primary:focus-visible, a.button-ghost:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+    .demo-toast > span[aria-hidden] { color: var(--primary); }
+    .demo-toast button { flex-shrink: 0; white-space: nowrap; color: var(--primary-on-soft, var(--primary)); font-weight: 700; }
+    /* Sync is part of the full app */
+    .sync-row, [data-action="sync-chip"] { display: none !important; }
+    @media (max-width: 720px) { .demo-banner { padding: 8px 16px; font-size: .8125rem; } }
+    @media print { .demo-banner { display: none !important; } }

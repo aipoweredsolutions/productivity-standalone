@@ -10,6 +10,7 @@ A private planner for tasks, projects, goals, habits, finances, wellbeing, notes
 | `sw.js` | Offline support for the web app. |
 | `manifest.webmanifest` | App name, colours and icons, used when someone installs the web app. |
 | `icons/` | Icons for the home screen, Dock and Start menu. |
+| `tools/` | Makes the free demo from this app (see Releasing an update). Customers never use these files. |
 
 ## Two ways to use it
 
@@ -35,6 +36,7 @@ Don't use GitHub Pages or Vercel's Hobby plan for this. Their terms don't allow 
 1. Replace `index.html` and keep the file name. Customers get the new version the next time they open the app while online. Offline, they keep using the last version they opened.
 2. If you change the icons or `manifest.webmanifest`, also change `VERSION` at the top of `sw.js` (for example `v1.4.1`) so installed copies download the new files.
 3. Upload the new `index.html` to the Etsy listing for customers who use the downloaded file.
+4. Update the free demo in [productivity-app](https://github.com/aipoweredsolutions/productivity-app). With both repositories in the same folder, run `python3 tools/make-demo.py ../productivity-app/index.html` here, then commit and push `index.html` in productivity-app.
 
 ## Customer data
 
