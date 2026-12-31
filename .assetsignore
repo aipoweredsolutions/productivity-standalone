@@ -1,0 +1,8 @@
+# Files Cloudflare doesn't publish. The app only needs index.html, sw.js, manifest.webmanifest and icons/.
+.git
+.github
+tools
+screenshots
+README.md
+wrangler.jsonc
+.assetsignore
