@@ -32,8 +32,6 @@ On a phone:
 | `icons/` | Icons for the home screen, Dock and Start menu. |
 | `tools/` | Makes the free demo from this app (see Releasing an update). Customers never use these files. |
 | `screenshots/` | Pictures for this page. The app never loads them. |
-| `wrangler.jsonc` | Cloudflare hosting settings. |
-| `.assetsignore` | Files Cloudflare doesn't publish: `tools/`, `screenshots/` and this page. |
 
 ## Two ways to use it
 
@@ -47,8 +45,8 @@ On a phone:
 
 Use a host that allows commercial use on its free plan:
 
-- **Cloudflare** (recommended; works with a private repository). This repository includes `wrangler.jsonc`, so there are no build settings to fill in. In the Cloudflare dashboard go to **Workers & Pages** → **Create application** → **GitHub**, pick this repository, keep the project name `productivity-standalone` and select **Save and Deploy**. Every push to the default branch (`pwa-launch`) updates the live app, and other branches get a preview link. If you choose a different project name, change `name` in `wrangler.jsonc` to match, or the builds fail.
-- **Netlify** also allows commercial projects on its free plan. It needs no build command; publish the repository folder.
+- **Cloudflare Pages** (recommended; works with a private repository). In the Cloudflare dashboard go to Workers & Pages → Create application → continue to Pages → Import an existing Git repository → pick this repository. Set the production branch to the repository's default branch, the build command to `exit 0` and the build output directory to `/`. Every push to that branch then updates the live app.
+- **Netlify** also allows commercial projects on its free plan.
 
 Don't use GitHub Pages or Vercel's Hobby plan for this. Their terms don't allow commercial use.
 
